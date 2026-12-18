@@ -1,10 +1,10 @@
 # Dynamic-Circuit Quantum Fourier Transform: A Reading of Bäumer *et al.* (2024) with Numerical Checks and Three Simple Extensions
 
-**Siyuan WANG · Student ID: 25057982g**
+**Siyuan WANG, 25057982g**
 
 A reading of Bäumer, Tripathi, Seif, Lidar & Wang (2024), *Quantum Fourier Transform Using Dynamic Circuits*, Phys. Rev. Lett. 133, 150602 (2024) · arXiv:2403.09514 — with plain-language explanations, numerical checks and three simple extensions.
 
-AMA567 Quantum Computing for Data Science · Final Project Report (20% continuous assessment) · Prepared for Prof. Guofeng Zhang · December 20, 2026
+AMA567 Quantum Computing for Data Science · Final Project Report (20% continuous assessment) · December 20, 2026
 
 **Repository:** <https://github.com/Nicole2879662076/Quantum-Fourier-Transform-Using-Dynamic-Circuits>
 **Report PDF:** [`report.pdf`](report.pdf) · **Original paper:** [`Quantum Fourier Transform Using Dynamic Circuits.pdf`](Quantum%20Fourier%20Transform%20Using%20Dynamic%20Circuits.pdf) · **Code:** [`code/`](code/)
