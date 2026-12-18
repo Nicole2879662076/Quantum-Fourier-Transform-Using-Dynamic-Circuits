@@ -1,6 +1,8 @@
-# Dynamic-Circuit Quantum Fourier Transform: Derivation, Process-Fidelity Certification, and Resource-Reduction Extensions
+# Dynamic-Circuit Quantum Fourier Transform: A Reading of Bäumer *et al.* (2024) with Numerical Checks and Three Simple Extensions
 
-**A close reading of Bäumer, Tripathi, Seif, Lidar & Wang (2024), _Quantum Fourier Transform Using Dynamic Circuits_, Phys. Rev. Lett. 133, 150602 (2024) · arXiv:2403.09514 — with plain-language explanations, numerical reproductions and three extensions.**
+**Siyuan WANG · Student ID: 25057982g**
+
+A reading of Bäumer, Tripathi, Seif, Lidar & Wang (2024), *Quantum Fourier Transform Using Dynamic Circuits*, Phys. Rev. Lett. 133, 150602 (2024) · arXiv:2403.09514 — with plain-language explanations, numerical checks and three simple extensions.
 
 AMA567 Quantum Computing for Data Science · Final Project Report (20% continuous assessment) · Prepared for Prof. Guofeng Zhang · December 20, 2026
 
@@ -16,7 +18,7 @@ AMA567 Quantum Computing for Data Science · Final Project Report (20% continuou
 - [Part I · Core of the paper (50%)](#part-i--core-of-the-paper-50)
   - [1. The problem: the last step before an answer is expensive](#1-the-problem-the-last-step-before-an-answer-is-expensive)
   - [2. The core idea: four steps from a coherent QFT to measure-and-adapt](#2-the-core-idea-four-steps-from-a-coherent-qft-to-measure-and-adapt)
-  - [3. Certification: process fidelity and the FC-DD decoupling protocol](#3-certification-process-fidelity-and-the-fc-dd-decoupling-protocol)
+  - [3. How good is the circuit? Process fidelity and FC-DD](#3-how-good-is-the-circuit-process-fidelity-and-fc-dd)
   - [4. The hardware experiment and what the numbers mean](#4-the-hardware-experiment-and-what-the-numbers-mean)
 - [Part II · Related literature review (30%)](#part-ii--related-literature-review-30)
 - [Part III · New ideas and experiments (20%)](#part-iii--new-ideas-and-experiments-20)
@@ -27,7 +29,7 @@ AMA567 Quantum Computing for Data Science · Final Project Report (20% continuou
 
 ## Abstract
 
-The quantum Fourier transform followed immediately by measurement (QFT+M) is the closing step of quantum phase estimation and Shor's algorithm, yet the usual textbook circuit spends n(n−1)/2 controlled-phase two-qubit gates on it and assumes that every pair of qubits can interact directly. Bäumer *et al.* [1] observed that this last step of a computation is a special place to save resources: once a measurement follows immediately, coherent conditional gates can be traded for midcircuit measurements plus classical feed-forward. Their dynamic circuit reaches the same QFT+M statistics with O(n) measurements, no two-qubit gates and no connectivity requirement, and their experiments on IBM's 127-qubit `ibm_kyiv` processor report certified process fidelities above 50% up to 16 qubits and above 1% up to 37 qubits, supported by a process-fidelity estimator and feed-forward-compensated dynamical decoupling (FC-DD). This report offers a close reading of the paper in plain language alongside its full technical content, reproduces the mathematical core by numerical simulation, and develops three extensions: Dynamic QPE, dynamic approximate QFT and an analysis of the circuit under an AI-oriented cost score. In local noiseless tests the dynamic operator agrees with the exact QFT to machine precision for n = 1…5; a literal simulation of the circuit agrees for n ≤ 3; a 4000-shot simulation reproduces the four-peak periodic-state spectrum; and the extensions keep the accuracy of their baselines while reducing two-qubit gates and cost scores.
+The quantum Fourier transform (QFT) is the last step of quantum phase estimation and of Shor's algorithm. In the usual circuit it costs about n² gates, and many of them are two-qubit controlled-phase gates. Bäumer *et al.* [1] point out that when a measurement follows the QFT immediately (QFT+M), these controlled gates can be replaced by midcircuit measurements and classical feed-forward. The resulting dynamic circuit needs only n midcircuit measurements, no two-qubit gates and no connectivity between particular qubits. On IBM's 127-qubit `ibm_kyiv` processor the authors report process fidelity above 50% up to 16 qubits and above 1% up to 37 qubits, and they introduce a fidelity estimator and a dynamical decoupling sequence (FC-DD) to support these numbers. This report explains the paper step by step, using both its technical content and plain-language explanations. It then checks the main ideas by noiseless simulation on a laptop and describes three small extensions: Dynamic QPE, dynamic approximate QFT and a comparison using an AI-style circuit score. The simulations agree with the exact QFT up to numerical round-off, reproduce the four-peak spectrum of a periodic state, and show that the extensions keep the same accuracy while using fewer two-qubit gates.
 
 **Structure & reporting weights:** `PART I — 50%` Core of the paper · `PART II — 30%` Related literature · `PART III — 20%` New ideas and experiments
 
@@ -149,7 +151,7 @@ We verified the derivation numerically at three levels (layer B, see the Appendi
 
 > **Reflection.** The proof is unusually friendly for a quantum-algorithm result: every step is an identity rather than an approximation, and the only subtle decision is the order in which the qubits are processed. When I first implemented the circuit literally, the bit order caught me out, because the measured outcomes are assembled into the output integer in reverse order relative to the physical qubits. That reversal is not a bug in the derivation; it is the usual qubit-ordering convention of the QFT circuit, the same one that a unitary circuit would fix with SWAP gates. The dynamic version absorbs it into classical post-processing, which costs nothing. Seeing this in simulation made the abstract identity feel concrete.
 
-## 3. Certification: process fidelity and the FC-DD decoupling protocol
+## 3. How good is the circuit? Process fidelity and FC-DD
 
 A hardware demonstration needs a number that says how close the device came to the ideal circuit, and the number has to be defined carefully. The authors of Ref. [1] define the **process fidelity** of a channel V = ΠU — the unitary U followed by a Z-basis projective measurement Π — against its noisy realisation Ṽ = ΠŨ:
 
