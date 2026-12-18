@@ -1,0 +1,18 @@
+quantity,value,source_in_paper
+F_proc > 50% up to n qubits (dynamic),16,abstract / Fig.2(a)
+F_proc > 1% up to n qubits (dynamic),37,abstract / Fig.2(a)
+F_proc > 1% up to n qubits (unitary with DD),11,main text p.4
+F_proc n=10 dynamic,0.88,main text p.4
+F_proc n=10 unitary,0.06,main text p.4
+average result success probability 100% up to n qubits,38,Supplement / Fig.4
+m random bitstrings,20,main text p.3
+shots per sample,2000,main text p.3
+median T1 chosen 40 qubits (us),306,main text p.3
+median T2 chosen 40 qubits (us),206,main text p.3
+median single-qubit gate error,2.0e-4,main text p.3
+median readout error,4.5e-3,main text p.3
+median two-qubit gate error,1.1e-2,main text p.3
+readout time tau_readout (ns),1244,main text p.3 / Fig.2(b)
+feed-forward time tau_FF (ns),653,main text p.3 / Fig.2(b)
+remaining tau = tau_readout - tau_FF (ns),591,main text p.4
+two-qubit gate time (ns),562,Supplement

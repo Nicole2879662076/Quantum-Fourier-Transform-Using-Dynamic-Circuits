@@ -1,0 +1,6 @@
+n,max_abs_D_minus_Q,allclose,N_CR,N_tot,N_mid_dynamic
+1,0.000e+00,True,0,1,1
+2,1.225e-16,True,1,4,2
+3,1.570e-15,True,3,7,3
+4,2.265e-15,True,6,12,4
+5,3.497e-15,True,10,17,5

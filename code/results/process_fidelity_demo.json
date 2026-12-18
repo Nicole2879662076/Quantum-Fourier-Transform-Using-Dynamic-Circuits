@@ -1,0 +1,8 @@
+{
+  "note": "toy depolarizing channel only; real IBM numbers in paper",
+  "n_values": [
+    2,
+    3,
+    4
+  ]
+}

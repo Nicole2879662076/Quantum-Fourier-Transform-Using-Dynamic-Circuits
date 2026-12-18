@@ -1,0 +1,112 @@
+=== QPE.pdf reproduction ===
+t= 3 phi=0.125 -> argmax=   1, p/2^t=0.125, peak_prob_raw=0.01562, sum_b=0.01562, top3=[1, 7, 6]
+t= 6 phi=0.447213595 -> argmax=  29, p/2^t=0.453125, peak_prob_raw=0.0001488, sum_b=0.0002441, top3=[29, 28, 30]
+t= 9 phi=0.447213595 -> argmax= 229, p/2^t=0.447265625, peak_prob_raw=3.806e-06, sum_b=3.815e-06, top3=[229, 228, 230]
+ALL ASSERTIONS PASSED: matches QPE.pdf (t=3 phi=1/8; t=6,9 phi=1/sqrt5)
+=== dynamic == unitary QFT operator (brute force) ===
+n=1: max|D-Q|=0.00e+00  allclose=True
+n=2: max|D-Q|=1.22e-16  allclose=True
+n=3: max|D-Q|=1.57e-15  allclose=True
+n=4: max|D-Q|=2.27e-15  allclose=True
+n=5: max|D-Q|=3.50e-15  allclose=True
+
+=== gate-count formula (Lecture 5 Eq.39) ===
+n= 4: CR(n)=n(n-1)/2=   6, N_tot=  12 (O(n^2)) | dynamic: midmeasurements=4 (O(n)), 2q gates=0
+n= 8: CR(n)=n(n-1)/2=  28, N_tot=  40 (O(n^2)) | dynamic: midmeasurements=8 (O(n)), 2q gates=0
+n=10: CR(n)=n(n-1)/2=  45, N_tot=  60 (O(n^2)) | dynamic: midmeasurements=10 (O(n)), 2q gates=0
+n=16: CR(n)=n(n-1)/2= 120, N_tot= 144 (O(n^2)) | dynamic: midmeasurements=16 (O(n)), 2q gates=0
+n=37: CR(n)=n(n-1)/2= 666, N_tot= 721 (O(n^2)) | dynamic: midmeasurements=37 (O(n)), 2q gates=0
+n=40: CR(n)=n(n-1)/2= 780, N_tot= 840 (O(n^2)) | dynamic: midmeasurements=40 (O(n)), 2q gates=0
+
+=== paper Fig.2(c): n=10 periodic state, QFT -> four peaks ===
+top4 indices: [768, 256, 0, 512]  probs: [0.25, 0.25, 0.25, 0.25]
+sum top4 = 1.0
+random n=4 state: max|D v - Q v| = 9.634823471110655e-16
+saved results/periodic10_probs.npy
+=== process fidelity Eq.(1) on toy depolarizing channel ===
+n=2 p=0.0  F_proc(Eq1)=1.000000  formula 1-p+p/d=1.000000
+n=2 p=0.01 F_proc(Eq1)=0.992500  formula 1-p+p/d=0.992500
+n=2 p=0.05 F_proc(Eq1)=0.962500  formula 1-p+p/d=0.962500
+n=2 p=0.1  F_proc(Eq1)=0.925000  formula 1-p+p/d=0.925000
+n=2 p=0.2  F_proc(Eq1)=0.850000  formula 1-p+p/d=0.850000
+n=3 p=0.0  F_proc(Eq1)=1.000000  formula 1-p+p/d=1.000000
+n=3 p=0.01 F_proc(Eq1)=0.991250  formula 1-p+p/d=0.991250
+n=3 p=0.05 F_proc(Eq1)=0.956250  formula 1-p+p/d=0.956250
+n=3 p=0.1  F_proc(Eq1)=0.912500  formula 1-p+p/d=0.912500
+n=3 p=0.2  F_proc(Eq1)=0.825000  formula 1-p+p/d=0.825000
+n=4 p=0.0  F_proc(Eq1)=1.000000  formula 1-p+p/d=1.000000
+n=4 p=0.01 F_proc(Eq1)=0.990625  formula 1-p+p/d=0.990625
+n=4 p=0.05 F_proc(Eq1)=0.953125  formula 1-p+p/d=0.953125
+n=4 p=0.1  F_proc(Eq1)=0.906250  formula 1-p+p/d=0.906250
+n=4 p=0.2  F_proc(Eq1)=0.812500  formula 1-p+p/d=0.812500
+
+=== Eq.(2) sampling estimator vs exact (n=1, p=0.05) ===
+m= 20: unbiased=0.9751 naive=0.9751 exact=0.9750
+m=100: unbiased=0.9754 naive=0.9754 exact=0.9750
+m=500: unbiased=0.9750 naive=0.9750 exact=0.9750
+(paper: m=20 random bit strings, 2000 shots each)
+=== Dynamic QPE (idea A): T gate, phi=1/8, t=3 ===
+unitary QPE argmax = 1  prob= 0.9999999999999996  (expected 1 = |001>, exact: 2^t*phi=1)
+dynamic QPE argmax = 1  max|prob diff| = 5.007417855406812e-32
+
+=== cost accounting ===
+t= 3: standard inverse-QFT controlled-R count t(t-1)/2=  3 (2-qubit gates) -> dynamic: 3 midcircuit measurements, 0 two-qubit gates
+t= 4: standard inverse-QFT controlled-R count t(t-1)/2=  6 (2-qubit gates) -> dynamic: 4 midcircuit measurements, 0 two-qubit gates
+t= 5: standard inverse-QFT controlled-R count t(t-1)/2= 10 (2-qubit gates) -> dynamic: 5 midcircuit measurements, 0 two-qubit gates
+t= 8: standard inverse-QFT controlled-R count t(t-1)/2= 28 (2-qubit gates) -> dynamic: 8 midcircuit measurements, 0 two-qubit gates
+t=16: standard inverse-QFT controlled-R count t(t-1)/2=120 (2-qubit gates) -> dynamic: 16 midcircuit measurements, 0 two-qubit gates
+
+=== L=4: AFFT_m vs exact QFT ===
+m=1: max|AFFT-Q|=0.49039, max phase angle=2.74889, bound 2piL2^-m=12.56637, unitary=True
+m=2: max|AFFT-Q|=0.41573, max phase angle=1.96350, bound 2piL2^-m=6.28319, unitary=True
+m=3: max|AFFT-Q|=0.09755, max phase angle=0.39270, bound 2piL2^-m=3.14159, unitary=True
+m=4: max|AFFT-Q|=0.00000, max phase angle=0.00000, bound 2piL2^-m=1.57080, unitary=True
+
+=== L=5: AFFT_m vs exact QFT ===
+m=1: max|AFFT-Q|=0.35185, max phase angle=2.94524, bound 2piL2^-m=15.70796, unitary=True
+m=2: max|AFFT-Q|=0.35185, max phase angle=2.94524, bound 2piL2^-m=7.85398, unitary=True
+m=3: max|AFFT-Q|=0.16666, max phase angle=0.98175, bound 2piL2^-m=3.92699, unitary=True
+m=4: max|AFFT-Q|=0.03465, max phase angle=0.19635, bound 2piL2^-m=1.96350, unitary=True
+m=5: max|AFFT-Q|=0.00000, max phase angle=0.00000, bound 2piL2^-m=0.98175, unitary=True
+
+=== combined count: AFFT_m uses O(Lm) terms vs exact O(L^2) ===
+L=10 m=2: exact L(L-1)/2=45, AFFT terms O(Lm)~20; after dynamic: 2q gates->0, measurements O(L)
+L=10 m=5: exact L(L-1)/2=45, AFFT terms O(Lm)~50; after dynamic: 2q gates->0, measurements O(L)
+L=20 m=5: exact L(L-1)/2=190, AFFT terms O(Lm)~100; after dynamic: 2q gates->0, measurements O(L)
+L=20 m=10: exact L(L-1)/2=190, AFFT terms O(Lm)~200; after dynamic: 2q gates->0, measurements O(L)
+L=100 m=25: exact L(L-1)/2=4950, AFFT terms O(Lm)~2500; after dynamic: 2q gates->0, measurements O(L)
+L=100 m=50: exact L(L-1)/2=4950, AFFT terms O(Lm)~5000; after dynamic: 2q gates->0, measurements O(L)
+(combine: set m = log2 L + log2(1/eps) gives phase error <= eps; total measurements ~L)
+=== Anthropic 2026 evaluator score: S = N_qubit * N_gate ===
+  n  N2q_std  Ntot_std      S_std  S_dyn=n^2  S_std/S_dyn
+  4        6        12         48         16         3.00
+  8       28        40        320         64         5.00
+ 10       45        60        600        100         6.00
+ 16      120       144       2304        256         9.00
+ 37      666       721      26677       1369        19.49
+ 40      780       840      33600       1600        21.00
+=> dynamic QFT: S from Theta(n^3) to Theta(n^2): ratio Theta(n).
+Paper-reported AI gains (not reproduced): Anthropic 7/8 primitives improve; DeepMind quantum arithmetic 290x, parallel search 2.57x.
+wrote /home/wsy/1220ddl/code/results/periodic10_probs.png and ai_score_curve.png
+wrote gate_counts_curve.png, afft_error_curve.png
+wrote EXPERIMENT_OUTPUTS.md; CSVs: B_qft_dynamic_equivalence.csv B_periodic10_top.csv B_qpe_pdf_reproduction.csv C_ai_score.csv
+
+============================== RUN 01_qpe_pdf_reproduce.py ==============================
+
+============================== RUN 02_qft_dynamic_equivalence.py ==============================
+
+============================== RUN 03_process_fidelity.py ==============================
+
+============================== RUN 04_dynamic_qpe_idea.py ==============================
+
+============================== RUN 05_aqft_dynamic_idea.py ==============================
+
+============================== RUN 06_cost_and_ai_score.py ==============================
+
+============================== RUN 07_plot_results.py ==============================
+
+============================== RUN 08_extra_figures.py ==============================
+
+============================== RUN 09_write_experiment_outputs.py ==============================
+
+ALL DONE.
